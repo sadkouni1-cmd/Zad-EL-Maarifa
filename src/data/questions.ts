@@ -287,12 +287,23 @@ export function shuffleQuestions(
   const shuffled = [...levelQuestions];
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(random() * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+    const current = shuffled[index];
+    const target = shuffled[swapIndex];
+    if (current && target) {
+      shuffled[index] = target;
+      shuffled[swapIndex] = current;
+    }
   }
 
   const repeatsPreviousOrder = previousOrder !== undefined
     && shuffled.length > 1
     && shuffled.every((question, index) => question.id === previousOrder[index]);
-  if (repeatsPreviousOrder) shuffled.push(shuffled.shift() as QuizQuestion);
+  if (repeatsPreviousOrder) {
+    const first = shuffled[0];
+    if (first) {
+      shuffled.copyWithin(0, 1);
+      shuffled[shuffled.length - 1] = first;
+    }
+  }
   return shuffled;
 }
