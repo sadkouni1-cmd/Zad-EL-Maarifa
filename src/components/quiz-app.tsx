@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,6 +25,7 @@ import {
   categories,
   getLevelQuestions,
   questionsPerLevel,
+  shuffleQuestions,
   totalLevels,
   type CategoryId,
   type QuizCategory,
@@ -68,10 +69,12 @@ export default function QuizApp() {
   const [screen, setScreen] = useState<Screen>("home");
   const [selectedCategory, setSelectedCategory] = useState<QuizCategory | null>(null);
   const [selectedLevel, setSelectedLevel] = useState<number | null>(null);
+  const [levelQuestions, setLevelQuestions] = useState<QuizQuestion[]>([]);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [correctAnswers, setCorrectAnswers] = useState(0);
   const [lastScore, setLastScore] = useState(0);
+  const previousQuestionOrders = useRef<Partial<Record<string, string[]>>>({});
 
   useEffect(() => {
     setProgress(readProgress());
@@ -81,11 +84,6 @@ export default function QuizApp() {
   useEffect(() => {
     if (isReady) window.localStorage.setItem(storageKey, JSON.stringify(progress));
   }, [isReady, progress]);
-
-  const levelQuestions = useMemo(() => {
-    if (!selectedCategory || !selectedLevel) return [];
-    return getLevelQuestions(selectedCategory.id, selectedLevel);
-  }, [selectedCategory, selectedLevel]);
 
   const currentQuestion = levelQuestions[questionIndex];
   const categoryScores = selectedCategory ? (progress[selectedCategory.id] ?? {}) : {};
@@ -99,6 +97,13 @@ export default function QuizApp() {
 
   function startLevel(level: number) {
     if (!selectedCategory) return;
+    const questionsForLevel = getLevelQuestions(selectedCategory.id, level);
+    const orderKey = `${selectedCategory.id}-${level}`;
+    const previousOrder = previousQuestionOrders.current[orderKey]
+      ?? questionsForLevel.map((question) => question.id);
+    const shuffledQuestions = shuffleQuestions(questionsForLevel, Math.random, previousOrder);
+    previousQuestionOrders.current[orderKey] = shuffledQuestions.map((question) => question.id);
+    setLevelQuestions(shuffledQuestions);
     setSelectedLevel(level);
     setQuestionIndex(0);
     setCorrectAnswers(0);
