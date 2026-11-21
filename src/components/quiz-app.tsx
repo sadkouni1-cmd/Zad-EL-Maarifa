@@ -195,7 +195,7 @@ export default function QuizApp() {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2 text-xs font-medium sm:gap-3 sm:text-sm">
                   <span className="flex items-center gap-2 rounded-full border border-[var(--quiz-paper)]/20 bg-[var(--quiz-paper)]/10 px-3 py-2 backdrop-blur-sm"><BookOpen className="size-4 text-[var(--quiz-soft-gold)]" /> ٤ أبواب</span>
-                  <span className="flex items-center gap-2 rounded-full border border-[var(--quiz-paper)]/20 bg-[var(--quiz-paper)]/10 px-3 py-2 backdrop-blur-sm"><Star className="size-4 text-[var(--quiz-soft-gold)]" /> ٣ مستويات لكل باب</span>
+                  <span className="flex items-center gap-2 rounded-full border border-[var(--quiz-paper)]/20 bg-[var(--quiz-paper)]/10 px-3 py-2 backdrop-blur-sm"><Star className="size-4 text-[var(--quiz-soft-gold)]" /> {totalLevels} مستويات لكل باب</span>
                 </div>
               </div>
               <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-l from-[var(--quiz-gold)] via-[var(--quiz-soft-gold)] to-transparent" />

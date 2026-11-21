@@ -1,9 +1,22 @@
 import { describe, expect, it } from "vitest";
 
-import { getLevelQuestions, shuffleQuestions } from "@/data/questions";
+import { categories, getLevelQuestions, questions, questionsPerLevel, shuffleQuestions, totalLevels } from "@/data/questions";
 import { canAccessLevel, calculateScore, getStarRating, LEVEL_UNLOCK_THRESHOLD } from "@/lib/quiz-progress";
 
 describe("Islamic quiz level progression", () => {
+  it("provides eight levels with eight questions for every category", () => {
+    expect(totalLevels).toBe(8);
+    expect(questionsPerLevel).toBe(8);
+    expect(questions).toHaveLength(256);
+    expect(new Set(questions.map((question) => question.id)).size).toBe(256);
+
+    for (const category of categories) {
+      for (let level = 1; level <= totalLevels; level += 1) {
+        expect(getLevelQuestions(category.id, level)).toHaveLength(questionsPerLevel);
+      }
+    }
+  });
+
   it("keeps level one open and unlocks the next level at exactly 70 percent", () => {
     expect(LEVEL_UNLOCK_THRESHOLD).toBe(70);
     expect(canAccessLevel(1, {})).toBe(true);
