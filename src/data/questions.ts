@@ -8,6 +8,7 @@ export type QuizQuestion = {
   answers: [string, string, string, string];
   correctAnswer: number;
   explanation: string;
+  reference?: string;
 };
 
 export type QuizCategory = {
@@ -436,6 +437,17 @@ questions.push(...expandedQuestionSets.flatMap(({ categoryId, level, items }) =>
   correctAnswer,
   explanation,
 }))));
+
+export const sourceReferences: Record<CategoryId, string> = {
+  prophets: "القرآن الكريم — سور الأنبياء والقصص",
+  quran: "القرآن الكريم — المصحف الشريف",
+  seerah: "صحيح البخاري، كتاب المغازي؛ سيرة ابن هشام",
+  fiqh: "القرآن الكريم؛ صحيح البخاري وصحيح مسلم",
+};
+
+for (const question of questions) {
+  question.reference = sourceReferences[question.categoryId];
+}
 
 export const questionsPerLevel = 8;
 export const totalLevels = 8;

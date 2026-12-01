@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>زاد المعرفة | مسابقة الثقافة الإسلامية</title>
+    
+    <!-- خطوط عربية عصرية أنيقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        display: ['Cairo', 'Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ================= متغيرات الألوان للوضع الليلي الملكي والنهاري العاجي ================= */
+        :root {
+            --bg-canvas: #040D0B;
+            --bg-app: #071512;
+            --bg-card: rgba(16, 42, 36, 0.72);
+            --bg-card-solid: #0F2923;
+            --bg-card-hover: rgba(23, 58, 50, 0.88);
+            --bg-pill: rgba(255, 255, 255, 0.06);
+            --border-subtle: rgba(229, 185, 76, 0.18);
+            --border-strong: rgba(229, 185, 76, 0.38);
+            --text-primary: #F7F3E8;
+            --text-secondary: #A8B8B2;
+            --text-muted: #768C84;
+            --accent-gold: #E5B94C;
+            --accent-gold-deep: #C8962E;
+            --accent-emerald: #2DD49F;
+            --accent-emerald-deep: #0F5C45;
+            --shadow-elevated: 0 20px 45px -12px rgba(0, 0, 0, 0.65);
+            --dock-bg: rgba(11, 31, 26, 0.84);
+        }
+
+        [data-theme="light"] {
+            --bg-canvas: #EAE6DC;
+            --bg-app: #F8F6F0;
+            --bg-card: rgba(255, 255, 255, 0.88);
+            --bg-card-solid: #FFFFFF;
+            --bg-card-hover: #FFFFFF;
+            --bg-pill: rgba(15, 76, 58, 0.06);
+            --border-subtle: rgba(15, 76, 58, 0.12);
+            --border-strong: rgba(200, 150, 46, 0.35);
+            --text-primary: #0D2B22;
+            --text-secondary: #4B665D;
+            --text-muted: #789188;
+            --accent-gold: #C8962E;
+            --accent-gold-deep: #A6771B;
+            --accent-emerald: #107C5B;
+            --accent-emerald-deep: #0B533D;
+            --shadow-elevated: 0 18px 40px -12px rgba(13, 43, 34, 0.10);
+            --dock-bg: rgba(255, 255, 255, 0.88);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        /* إطار التطبيق المتجاوب (يشبه تطبيقات الهواتف الرائدة على الشاشات الكبيرة ويمتد بالكامل على الجوال) */
+        .app-shell {
+            background-color: var(--bg-app);
+            min-height: 100vh;
+            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        @media (min-width: 640px) {
+            .app-shell {
+                min-height: calc(100vh - 2.5rem);
+                margin-top: 1.25rem;
+                margin-bottom: 1.25rem;
+                border-radius: 38px;
+                border: 1px solid var(--border-subtle);
+                box-shadow: var(--shadow-elevated);
+            }
+        }
+
+        /* ================= البطاقات الزجاجية الفاخرة ================= */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-elevated);
+            transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-pill {
+            background: var(--bg-pill);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* ================= أزرار مدرن ثلاثية الأبعاد فائقة السلاسة ================= */
+        .btn-luxe {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.3s ease,
+                        border-color 0.3s ease;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 25px -6px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .btn-luxe:hover {
+            transform: translateY(-2.5px);
+        }
+
+        .btn-luxe:active {
+            transform: translateY(1px) scale(0.97);
+        }
+
+        /* لمعة ضوئية انسيابية تمر عبر الزر */
+        .btn-luxe::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -130%;
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transform: skewX(-22deg);
+            transition: right 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .btn-luxe:hover::before {
+            right: 145%;
+        }
+
+        /* زر الذهب الملكي */
+        .btn-gold-royal {
+            background: linear-gradient(135deg, #F0CA65 0%, #D9A436 55%, #B8841E 100%);
+            color: #071914;
+            box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+                        0 12px 28px -6px rgba(217, 164, 54, 0.45);
+        }
+
+        .btn-gold-royal:hover {
+            box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+                        0 16px 34px -6px rgba(217, 164, 54, 0.62);
+        }
+
+        /* زر الزمرد المضيء */
+        .btn-emerald-royal {
+            background: linear-gradient(135deg, #1A8A68 0%, #0E5A43 100%);
+            color: #F7F3E8;
+            border: 1px solid rgba(45, 212, 159, 0.35);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25),
+                        0 12px 26px -6px rgba(14, 90, 67, 0.5);
+        }
+
+        /* بطاقة الباب التفاعلية */
+        .category-tile {
+            transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .category-tile:hover {
+            transform: translateY(-3px) scale(1.008);
+            background: var(--bg-card-hover);
+            border-color: var(--border-strong);
+        }
+
+        .category-tile:active {
+            transform: scale(0.985);
+        }
+
+        /* ================= حركات الانتقال والنجوم ================= */
+        .page-enter {
+            animation: pageReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes pageReveal {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.988);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.9); }
+            50% { opacity: 0.95; transform: scale(1.15); }
+        }
+
+        .star-twinkle {
+            animation: twinkle 3.6s ease-in-out infinite;
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+
+        .animate-shake {
+            animation: gentleShake 0.38s ease-in-out;
+        }
+
+        /* الشريط السفلي العائم */
+        .floating-dock {
+            background: var(--dock-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.55);
+        }
+
+        /* أرقام متساوية العرض للإحصائيات */
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* إخفاء شريط التمرير مع إبقاء التمرير سلساً */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(229, 185, 76, 0.25);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+    <!-- حاوية التطبيق الرئيسية (متجاوبة بأسلوب تطبيقات الهواتف الفاخرة) -->
+    <div class="app-shell w-full max-w-[490px] mx-auto px-4 sm:px-6 pt-5 pb-28 flex flex-col justify-between overflow-hidden">
+
+        <!-- إضاءة محيطية علوية ناعمة -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[380px] h-[240px] rounded-full opacity-35 blur-3xl"
+             style="background: radial-gradient(circle, rgba(45,212,159,0.28) 0%, rgba(229,185,76,0.12) 55%, transparent 100%);">
+        </div>
+
+        <!-- ================= 1. الشريط العلوي (Header) ================= -->
+        <header class="relative z-20 flex items-center justify-between gap-2 mb-5">
+            <!-- هوية التطبيق (الشعار والعنوان) -->
+            <button onclick="switchTab('home')" class="flex items-center gap-3 text-right group focus:outline-none">
+                <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-[#166D53] via-[#0D4A38] to-[#06291F] border border-amber-400/35 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+                    <!-- أيقونة الهلال والنجمة المضيئة -->
+                    <svg class="w-6 h-6 text-[#E5B94C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="rgba(229, 185, 76, 0.15)"/>
+                        <path d="M19 3v4"/>
+                        <path d="M21 5h-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-display text-xl font-black tracking-tight leading-tight" style="color: var(--text-primary);">زاد المعرفة</h1>
+                    <p class="text-[11px] font-medium" style="color: var(--text-secondary);">مسابقة الثقافة الإسلامية</p>
+                </div>
+            </button>
+
+            <!-- شارة الحكمة التفاعلية + أزرار التحكم (الوضع الليلي/النهاري والصوت) -->
+            <div class="flex items-center gap-1.5">
+                <button onclick="openWisdomModal()" class="btn-luxe glass-pill px-3 py-2 rounded-full flex items-center gap-1.5 text-[11px] font-extrabold border-amber-400/40 shadow-sm hover:border-amber-400/80" style="color: var(--accent-gold);">
+                    <svg class="w-4 h-4 shrink-0 text-[#E5B94C] animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- إطار النجمة الإسلامية الثمانية -->
+                        <polygon points="12 2 14.9 5.1 19.1 4.9 18.9 9.1 22 12 18.9 14.9 19.1 19.1 14.9 18.9 12 22 9.1 18.9 4.9 19.1 5.1 14.9 2 12 5.1 9.1 4.9 4.9 9.1 5.1 12 2" fill="rgba(229, 185, 76, 0.14)"/>
+                        <!-- كتاب المعرفة المفتوح في المركز -->
+                        <path d="M8.5 14.5c1.2-.6 2.5-.6 3.5 0 1-.6 2.3-.6 3.5 0V9.8c-1.2-.6-2.5-.6-3.5 0-1-.6-2.3-.6-3.5 0v4.7z" fill="rgba(45, 212, 159, 0.25)"/>
+                        <path d="M12 9.8v4.7"/>
+                    </svg>
+                    <span>زادٌ للمعرفة، وأثرٌ يبقى</span>
+                </button>
+
+                <!-- زر تبديل السمة (ليل / نهار) -->
+                <button onclick="toggleTheme()" id="themeBtn" title="تبديل وضع الإضاءة" class="btn-luxe glass-pill w-9 h-9 rounded-full flex items-center justify-center hover:border-amber-400/50" style="color: var(--text-primary);">
+                    <svg id="themeIconMoon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg id="themeIconSun" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+
+                <!-- زر الصوت -->
+                <button onclick="toggleAudio()" id="audioBtn" title="المؤثرات الصوتية" class="btn-luxe glass-pill w-9 h-9 rounded-full flex items-center justify-center hover:border-amber-400/50" style="color: var(--text-primary);">
+                    <svg id="audioOnIcon" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <svg id="audioOffIcon" class="w-4 h-4 hidden text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- ================= 2. منطقة المحتوى المتغيرة بسلاسة ================= -->
+        <main id="mainViewport" class="relative z-10 flex-1 flex flex-col">
+            <!-- يتم حقن الواجهات هنا -->
+        </main>
+
+        <!-- ================= 3. التذييل (Footer) ================= -->
+        <footer class="relative z-10 mt-8 pt-4 border-t space-y-2.5 text-xs" style="border-color: var(--border-subtle); color: var(--text-secondary);">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold" style="color: var(--text-primary);">
+                    <span class="w-6 h-6 rounded-lg bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-[#2DD49F]">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </span>
+                    <span>زاد المعرفة</span>
+                </div>
+                <div class="flex items-center gap-1.5 font-semibold" style="color: var(--accent-gold);">
+                    <span>✨</span>
+                    <span>معرفة نافعة، وخطوة مباركة</span>
+                </div>
+            </div>
+
+            <!-- شريط حقوق المطور الأنيق بحجم صغير -->
+            <div class="pt-2 border-t flex flex-col sm:flex-row items-center justify-between gap-1 text-[10px]" style="border-color: var(--border-subtle); color: var(--text-muted);">
+                <span class="font-medium">جميع الحقوق محفوظة © 2026</span>
+                <span dir="ltr" class="font-medium tracking-normal opacity-75" style="color: var(--text-muted);">
+                    Created by the developer Ayoub Sadkouni
+                </span>
+            </div>
+        </footer>
+
+        <!-- ================= 4. شريط التنقل السفلي العائم (Floating Glass Dock) ================= -->
+        <nav id="bottomDock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[440px] floating-dock rounded-full p-1.5 flex items-center justify-between">
+            <button onclick="switchTab('home')" data-nav="home" class="nav-pill-btn flex-1 py-2.5 px-3 rounded-full flex items-center justify-center gap-2 text-xs font-extrabold transition-all duration-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>الرئيسية</span>
+            </button>
+            <button onclick="startDailyChallenge()" data-nav="daily" class="nav-pill-btn flex-1 py-2.5 px-3 rounded-full flex items-center justify-center gap-2 text-xs font-extrabold transition-all duration-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <span>التحدي اليومي</span>
+            </button>
+            <button onclick="switchTab('achievements')" data-nav="achievements" class="nav-pill-btn flex-1 py-2.5 px-3 rounded-full flex items-center justify-center gap-2 text-xs font-extrabold transition-all duration-300">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                <span>إنجازاتي</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- ================= نافذة التعريف بالتطبيق وكلمة المطور (About & Developer Modal) ================= -->
+    <div id="wisdomModal" onclick="if(event.target === this) closeWisdomModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-card w-full max-w-[440px] max-h-[88vh] rounded-[32px] p-5 sm:p-6 flex flex-col page-enter shadow-2xl" style="background: var(--bg-card-solid); border-color: var(--border-strong);">
+            
+            <!-- رأس النافذة -->
+            <div class="flex items-center justify-between gap-3 pb-3.5 border-b shrink-0" style="border-color: var(--border-subtle);">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#166D53]/40 via-amber-500/20 to-[#06291F]/60 border border-amber-400/45 flex items-center justify-center shadow-inner shrink-0">
+                        <svg class="w-6 h-6 text-[#E5B94C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- إطار النجمة الإسلامية الثمانية -->
+                            <polygon points="12 2 14.9 5.1 19.1 4.9 18.9 9.1 22 12 18.9 14.9 19.1 19.1 14.9 18.9 12 22 9.1 18.9 4.9 19.1 5.1 14.9 2 12 5.1 9.1 4.9 4.9 9.1 5.1 12 2" fill="rgba(229, 185, 76, 0.16)"/>
+                            <!-- هلال نور المعرفة العلوي -->
+                            <path d="M11.3 6.2a1.7 1.7 0 0 0 2.1 2.1 2.2 2.2 0 1 1-2.1-2.1z" stroke="#2DD49F" fill="rgba(45, 212, 159, 0.3)"/>
+                            <!-- كتاب مفتوح في القلب -->
+                            <path d="M8.2 15.2c1.3-.7 2.6-.7 3.8 0 1.2-.7 2.5-.7 3.8 0v-4.6c-1.3-.7-2.6-.7-3.8 0-1.2-.7-2.5-.7-3.8 0v4.6z" fill="rgba(229, 185, 76, 0.2)"/>
+                            <path d="M12 10.6v4.6"/>
+                        </svg>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[11px] font-extrabold block" style="color: var(--accent-gold);">زادٌ للمعرفة، وأثرٌ يبقى</span>
+                        <h3 class="font-display text-lg font-black leading-tight" style="color: var(--text-primary);">عن تطبيق زاد المعرفة</h3>
+                    </div>
+                </div>
+                <button onclick="closeWisdomModal()" class="btn-luxe glass-pill w-9 h-9 rounded-full flex items-center justify-center text-xs font-black" style="color: var(--text-secondary);">
+                    ✕
+                </button>
+            </div>
+
+            <!-- أزرار التبديل العصرية بين الصيغتين (نبذة شاملة / وصف مختصر) -->
+            <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl mt-3.5 shrink-0" style="background: var(--bg-pill); border: 1px solid var(--border-subtle);">
+                <button id="aboutTabFull" onclick="switchAboutTab('full')" class="btn-luxe py-2 px-3 rounded-xl text-xs font-extrabold transition-all">
+                    📖 نبذة شاملة
+                </button>
+                <button id="aboutTabShort" onclick="switchAboutTab('short')" class="btn-luxe py-2 px-3 rounded-xl text-xs font-extrabold transition-all">
+                    ⚡ وصف مختصر ومؤثر
+                </button>
+            </div>
+
+            <!-- محتوى قابل للتمرير السلس -->
+            <div class="overflow-y-auto pr-1 pl-1 my-4 space-y-4 text-right flex-1">
+                
+                <!-- الخيار الأول: النبذة الشاملة -->
+                <div id="aboutContentFull" class="space-y-4 page-enter">
+                    <!-- الفقرة الافتتاحية -->
+                    <div class="rounded-2xl p-4 border" style="background: var(--bg-pill); border-color: var(--border-subtle);">
+                        <p class="text-xs sm:text-sm leading-relaxed font-medium" style="color: var(--text-primary);">
+                            يهدف هذا التطبيق إلى تعميق الفهم الديني لدى المسلم بأسلوب شيّق يجمع بين الفائدة والمتعة، بعيداً عن التعقيد أو الملل، ليصبح التعلّم والمراجعة عادة يومية خفيفة ومثمرة.
+                        </p>
+                    </div>
+
+                    <!-- أبرز مزايا التطبيق -->
+                    <div class="space-y-2.5">
+                        <h4 class="font-display text-sm font-black flex items-center gap-1.5" style="color: var(--accent-gold);">
+                            <span>🌟</span>
+                            <span>أبرز مزايا التطبيق:</span>
+                        </h4>
+
+                        <div class="space-y-2">
+                            <div class="rounded-2xl p-3 border flex items-start gap-2.5" style="background: var(--bg-pill); border-color: var(--border-subtle);">
+                                <span class="w-7 h-7 rounded-xl bg-emerald-500/20 text-[#2DD49F] flex items-center justify-center text-xs shrink-0 mt-0.5">🎯</span>
+                                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                                    <strong class="font-extrabold" style="color: var(--text-primary);">أسلوب تفاعلي ممتع:</strong> أسئلة وتحديات ومسابقات معرفية تجعل اكتساب المعلومة أكثر رسوخاً وتشويقاً.
+                                </p>
+                            </div>
+
+                            <div class="rounded-2xl p-3 border flex items-start gap-2.5" style="background: var(--bg-pill); border-color: var(--border-subtle);">
+                                <span class="w-7 h-7 rounded-xl bg-amber-500/20 text-[#E5B94C] flex items-center justify-center text-xs shrink-0 mt-0.5">📚</span>
+                                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                                    <strong class="font-extrabold" style="color: var(--text-primary);">تنوع المعارف الدينية:</strong> تغطية لمختلف الجوانب الشرعية والمعرفية بأسلوب واضح وميسّر يناسب مختلف المستويات.
+                                </p>
+                            </div>
+
+                            <div class="rounded-2xl p-3 border flex items-start gap-2.5" style="background: var(--bg-pill); border-color: var(--border-subtle);">
+                                <span class="w-7 h-7 rounded-xl bg-emerald-500/20 text-[#2DD49F] flex items-center justify-center text-xs shrink-0 mt-0.5">🎁</span>
+                                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                                    <strong class="font-extrabold" style="color: var(--text-primary);">مجاني 100%:</strong> جميع أقسام ومحتويات التطبيق متاحة مجاناً للجميع.
+                                </p>
+                            </div>
+
+                            <div class="rounded-2xl p-3 border flex items-start gap-2.5" style="background: var(--bg-pill); border-color: var(--border-subtle);">
+                                <span class="w-7 h-7 rounded-xl bg-amber-500/20 text-[#E5B94C] flex items-center justify-center text-xs shrink-0 mt-0.5">🕊️</span>
+                                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                                    <strong class="font-extrabold" style="color: var(--text-primary);">خالٍ تماماً من الإعلانات:</strong> تجربة استخدام هادئة ومريحة دون أي إعلانات مزعجة أو مقاطعات.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- كلمة من المطور (بإبراز بصري متوهج وجذاب لسطر الدعاء) -->
+                    <div class="rounded-2xl p-4 border-2 relative overflow-hidden" style="background: linear-gradient(135deg, rgba(229, 185, 76, 0.16) 0%, rgba(45, 212, 159, 0.14) 100%); border-color: #E5B94C;">
+                        <div class="flex items-center gap-1.5 font-display text-xs font-black mb-1.5" style="color: #E5B94C;">
+                            <span>🤲</span>
+                            <span>كلمة من المطور:</span>
+                        </div>
+                        <p class="text-xs sm:text-[13px] leading-relaxed font-extrabold" style="color: var(--accent-gold);">
+                            تم تطوير هذا التطبيق خالصاً لوجه الله تعالى؛ راجياً من كل مستفيد أن لا ينساني ووالديّ وأسرتي الصغيرة والكبيرة من صالح الدعاء بظهر الغيب. نسأل الله أن ينفع به ويجعله خالصاً لوجهه الكريم.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- الخيار الثاني: الوصف المختصر والمؤثر -->
+                <div id="aboutContentShort" class="hidden space-y-4 page-enter">
+                    <div class="rounded-2xl p-4 border text-center space-y-2" style="background: var(--bg-pill); border-color: var(--border-subtle);">
+                        <h4 class="font-display text-base font-black" style="color: var(--accent-emerald);">
+                            تعلّم دينك بمتعة وبساطة — مجاناً وبدون إعلانات.
+                        </h4>
+                        <p class="text-xs sm:text-sm leading-relaxed font-medium" style="color: var(--text-primary);">
+                            تطبيق صُمّم لمساعدة المسلم على تنمية معارفه الدينية بطريقة مشوّقة وسهلة، مع واجهة مريحة وتجربة خالية تماماً من الإعلانات أو الاشتراكات.
+                        </p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="rounded-xl p-3 border flex items-center gap-2.5" style="background: var(--bg-pill); border-color: var(--border-subtle);">
+                            <span class="text-emerald-400 font-black">✓</span>
+                            <span class="text-xs font-bold" style="color: var(--text-primary);">محتوى ممتع ومفيد يجمع بين التعلّم والتفاعل.</span>
+                        </div>
+                        <div class="rounded-xl p-3 border flex items-center gap-2.5" style="background: var(--bg-pill); border-color: var(--border-subtle);">
+                            <span class="text-emerald-400 font-black">✓</span>
+                            <span class="text-xs font-bold" style="color: var(--text-primary);">مجاني بالكامل لكل المستخدمين.</span>
+                        </div>
+                        <div class="rounded-xl p-3 border flex items-center gap-2.5" style="background: var(--bg-pill); border-color: var(--border-subtle);">
+                            <span class="text-emerald-400 font-black">✓</span>
+                            <span class="text-xs font-bold" style="color: var(--text-primary);">بدون إعلانات لتركيز أفضل وراحة أكبر.</span>
+                        </div>
+                    </div>
+
+                    <!-- سطر الدعاء بلون مغاير وجذاب يلفت انتباه القارئ -->
+                    <div class="rounded-2xl p-4 border-2 shadow-lg" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(16, 185, 129, 0.18) 100%); border-color: #F59E0B;">
+                        <p class="text-xs sm:text-[13px] leading-relaxed font-black text-center" style="color: #F59E0B;">
+                            🤲 هذا العمل خالص لوجه الله تعالى، وأسألكم الدعاء لي ولوالدي ولأسرتي الصغيرة والكبيرة بالمغفرة والرحمة والبركة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- بطاقة التواصل مع المطور عبر البريد الإلكتروني (تظهر في كلا التبويبين) -->
+                <div class="rounded-2xl p-3.5 border flex items-center justify-between gap-2.5 transition-all" style="background: var(--bg-pill); border-color: var(--border-subtle);">
+                    <a href="mailto:sadkouni1@gmail.com" onclick="playTone('tap')" class="flex items-center gap-2.5 text-right group min-w-0 flex-1">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/25 text-[#2DD49F] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-[11px] font-bold block" style="color: var(--text-secondary);">للتواصل مع المطور:</span>
+                            <span dir="ltr" class="text-xs font-extrabold truncate block group-hover:underline" style="color: var(--accent-gold);">sadkouni1@gmail.com</span>
+                        </div>
+                    </a>
+
+                    <button type="button" onclick="copyDeveloperEmail()" id="copyEmailBtn" title="نسخ البريد الإلكتروني" class="btn-luxe glass-pill px-3 py-2 rounded-xl flex items-center gap-1.5 text-[11px] font-extrabold shrink-0 hover:border-amber-400/50" style="color: var(--text-primary);">
+                        <svg id="copyEmailIcon" class="w-3.5 h-3.5 text-[#E5B94C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                        <span id="copyEmailLabel">نسخ</span>
+                    </button>
+                </div>
+
+                <!-- توقيع وحقوق المطور داخل النافذة بحجم صغير -->
+                <div class="pt-2 border-t text-center" style="border-color: var(--border-subtle);">
+                    <span dir="ltr" class="text-[10px] font-medium opacity-75" style="color: var(--text-muted);">
+                        Created by the developer Ayoub Sadkouni
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- زر الإغلاق والبدء -->
+            <button onclick="closeWisdomModal()" class="btn-luxe btn-gold-royal w-full py-3.5 rounded-2xl font-display font-black text-sm shrink-0">
+                آمين، ابدأ الرحلة المعرفية ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- إشعار عائم أنيق -->
+    <div id="toastBanner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+        <div class="glass-card px-4 py-2.5 rounded-full flex items-center gap-2 text-xs font-bold shadow-2xl" style="background: var(--bg-card-solid); border-color: var(--border-strong);">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span id="toastText">تم التحديث</span>
+        </div>
+    </div>
+
+    <script>
+        // ================= 1. قاعدة بيانات الأسئلة الإسلامية المتكاملة =================
+        const categoriesData = window.__ZAD_APP_DATA__?.categoriesData ?? [
+            {
+                id: 'prophets',
+                title: 'الأنبياء والرسل',
+                subtitle: 'قصص الأنبياء ومعجزاتهم',
+                levelsCount: 8,
+                questionsPerLevel: 8,
+                accentColor: '#2DD49F',
+                badgeBg: 'from-emerald-500/25 to-teal-600/10',
+                iconSvg: `<svg class="w-6 h-6 text-[#2DD49F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>`,
+                questions: [
+                    { q: 'من هو النبي الذي ألان الله له الحديد فكان يصنع منه الدروع؟', options: ['سليمان عليه السلام', 'داود عليه السلام', 'موسى عليه السلام', 'إدريس عليه السلام'], answer: 1, insight: 'قال تعالى: ﴿وَأَلَنَّا لَهُ الْحَدِيدَ * أَنِ اعْمَلْ سَابِغَاتٍ وَقَدِّرْ فِي السَّرْدِ﴾.' },
+                    { q: 'من هو النبي الملقب بـ «كليم الله»؟', options: ['إبراهيم عليه السلام', 'عيسى عليه السلام', 'موسى عليه السلام', 'نوح عليه السلام'], answer: 2, insight: 'كلّمه الله تعالى تكليماً مباشراً عند جبل الطور في سيناء.' },
+                    { q: 'كم عاماً لبث نبي الله نوح عليه السلام يدعو قومه؟', options: ['500 عام', '850 عاماً', '950 عاماً', '1000 عام'], answer: 2, insight: 'قال تعالى: ﴿فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾.' },
+                    { q: 'من هو النبي الذي سُخّرت له الريح والجن والطير؟', options: ['سليمان عليه السلام', 'داود عليه السلام', 'يوسف عليه السلام', 'ذو القرنين'], answer: 0, insight: 'آتاه الله ملكاً عظيماً لا ينبغي لأحد من بعده.' },
+                    { q: 'ما هي المعجزة الأولى لنبي الله عيسى عليه السلام؟', options: ['إبراء الأكمه', 'التكلم في المهد', 'إحياء الموتى', 'إنزال المائدة'], answer: 1, insight: 'نطق وهو رضيع في المهد قائلاً: ﴿إِنِّي عَبْدُ اللَّهِ آتَانِيَ الْكِتَابَ وَجَعَلَنِي نَبِيًّا﴾.' },
+                    { q: 'من هو النبي الذي ابتلعه الحوت ونجاه الله بالتسبيح؟', options: ['أيوب عليه السلام', 'يونس عليه السلام', 'زكريا عليه السلام', 'هود عليه السلام'], answer: 1, insight: 'سبّح الله في بطن الحوت فاستجاب الله له ونجّاه من الغم.' },
+                    { q: 'من هو النبي الملقب بـ «أبي الأنبياء»؟', options: ['آدم عليه السلام', 'نوح عليه السلام', 'إبراهيم عليه السلام', 'يعقوب عليه السلام'], answer: 2, insight: 'لأن الأنبياء من بعده جاؤوا من ذريته من إسماعيل وإسحاق عليهما السلام.' },
+                    { q: 'إلى أي قوم أُرسل نبي الله صالح عليه السلام؟', options: ['قوم عاد', 'قوم ثمود', 'أصحاب الأيكة', 'قوم سبأ'], answer: 1, insight: 'أُرسل إلى ثمود في الحِجر وأيّده الله بمعجزة الناقة.' }
+                ]
+            },
+            {
+                id: 'quran',
+                title: 'القرآن الكريم',
+                subtitle: 'آيات وسور ومعانٍ',
+                levelsCount: 8,
+                questionsPerLevel: 8,
+                accentColor: '#E5B94C',
+                badgeBg: 'from-amber-500/25 to-yellow-600/10',
+                iconSvg: `<svg class="w-6 h-6 text-[#E5B94C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+                questions: [
+                    { q: 'ما هي السورة التي تُسمى «قلب القرآن»؟', options: ['سورة البقرة', 'سورة يس', 'سورة الرحمن', 'سورة الملك'], answer: 1, insight: 'سميت بذلك لما فيها من ترسيخ أصول العقيدة والبعث والنشور.' },
+                    { q: 'ما هي السورة التي تعدل ثلث القرآن الكريم؟', options: ['سورة الفاتحة', 'سورة الإخلاص', 'سورة الكوثر', 'سورة العصر'], answer: 1, insight: 'لأن القرآن توحيد وأحكام وقصص، وسورة الإخلاص أخلصت للتوحيد.' },
+                    { q: 'ما هي أطول آية في القرآن الكريم؟', options: ['آية الكرسي', 'آية الدَّين', 'آية النور', 'آية المواريث'], answer: 1, insight: 'هي الآية 282 من سورة البقرة وتُعنى بتوثيق الديون والمعاملات.' },
+                    { q: 'كم عدد سور القرآن الكريم؟', options: ['112 سورة', '114 سورة', '116 سورة', '120 سورة'], answer: 1, insight: 'تبدأ بسورة الفاتحة وتُختم بسورة الناس في 30 جزءاً.' },
+                    { q: 'ما هي السورة الوحيدة التي تخلو من البسملة في أولها؟', options: ['سورة الأنفال', 'سورة التوبة', 'سورة النمل', 'سورة محمد'], answer: 1, insight: 'نزلت سورة التوبة بالبراءة من المشركين فلم تبدأ بالبسملة.' },
+                    { q: 'في أي سورة وردت البسملة مرتين؟', options: ['سورة البقرة', 'سورة النمل', 'سورة الكهف', 'سورة القصص'], answer: 1, insight: 'في مطلع السورة، وفي كتاب سليمان عليه السلام إلى ملكة سبأ.' },
+                    { q: 'ما هي أعظم سورة في كتاب الله تعالى؟', options: ['سورة البقرة', 'سورة الفاتحة', 'سورة آل عمران', 'سورة الكهف'], answer: 1, insight: 'هي أم الكتاب والسبع المثاني التي لا تصح الصلاة إلا بها.' },
+                    { q: 'ما هي السورة التي بدأت باسم ثمرتين مباركتين؟', options: ['سورة التين', 'سورة النحل', 'سورة الأنعام', 'سورة الفجر'], answer: 0, insight: 'بدأت بقوله تعالى: ﴿وَالتِّينِ وَالزَّيْتُونِ﴾.' }
+                ]
+            },
+            {
+                id: 'seerah',
+                title: 'السيرة النبوية والصحابة',
+                subtitle: 'مواقف ومراحل من السيرة',
+                levelsCount: 8,
+                questionsPerLevel: 8,
+                accentColor: '#2DD49F',
+                badgeBg: 'from-emerald-500/25 to-teal-600/10',
+                iconSvg: `<svg class="w-6 h-6 text-[#2DD49F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+                questions: [
+                    { q: 'من هو الصحابي الذي رافق النبي ﷺ في رحلة الهجرة؟', options: ['عمر بن الخطاب', 'أبو بكر الصديق', 'علي بن أبي طالب', 'عثمان بن عفان'], answer: 1, insight: 'ثاني اثنين إذ هما في الغار، رضي الله عنه وأرضاه.' },
+                    { q: 'من هو الصحابي الملقب بـ «سيف الله المسلول»؟', options: ['حمزة بن عبد المطلب', 'خالد بن الوليد', 'سعد بن أبي وقاص', 'أبو عبيدة بن الجراح'], answer: 1, insight: 'لقّبه النبي ﷺ بذلك لبراعته وشجاعته الفائقة يوم مؤتة.' },
+                    { q: 'من هو أول مؤذن في الإسلام؟', options: ['بلال بن رباح', 'عبد الله بن أم مكتوم', 'أبو محذورة', 'سعد القرظ'], answer: 0, insight: 'اختاره النبي ﷺ لنداء الصلاة لجمال صوته وصدق يقينه.' },
+                    { q: 'في أي عام هجري وقعت غزوة بدر الكبرى؟', options: ['السنة الأولى', 'السنة الثانية', 'السنة الثالثة', 'السنة الرابعة'], answer: 1, insight: 'وقعت في السابع عشر من رمضان في السنة الثانية للهجرة.' },
+                    { q: 'من هو الصحابي الذي ذُكر اسمه صريحاً في القرآن الكريم؟', options: ['أبو بكر الصديق', 'زيد بن حارثة', 'أنس بن مالك', 'مصعب بن عمير'], answer: 1, insight: 'ذُكر في سورة الأحزاب: ﴿فَلَمَّا قَضَىٰ زَيْدٌ مِّنْهَا وَطَرًا﴾.' },
+                    { q: 'من هو الصحابي الملقب بـ «أمين هذه الأمة»؟', options: ['معاذ بن جبل', 'أبو عبيدة بن الجراح', 'عبد الرحمن بن عوف', 'سلمان الفارسي'], answer: 1, insight: 'قال النبي ﷺ: «أمين هذه الأمة أبو عبيدة بن الجراح».' },
+                    { q: 'ما اسم الغار الذي نزل فيه الوحي على النبي ﷺ لأول مرة؟', options: ['غار ثور', 'غار حراء', 'غار النور', 'جبل أحد'], answer: 1, insight: 'في جبل النور بمكة المكرمة نزل جبريل عليه السلام بـ ﴿اقْرَأْ﴾.' },
+                    { q: 'من هو أول سفير في الإسلام أرسله النبي ﷺ إلى المدينة؟', options: ['مصعب بن عمير', 'جعفر بن أبي طالب', 'معاذ بن جبل', 'دحية الكلبي'], answer: 0, insight: 'أرسله النبي ﷺ بعد بيعة العقبة الأولى فأسلم على يديه خلق كثير.' }
+                ]
+            },
+            {
+                id: 'fiqh',
+                title: 'أركان الإسلام والفقه',
+                subtitle: 'أركان وعبادات وأحكام',
+                levelsCount: 8,
+                questionsPerLevel: 8,
+                accentColor: '#E5B94C',
+                badgeBg: 'from-amber-500/25 to-yellow-600/10',
+                iconSvg: `<svg class="w-6 h-6 text-[#E5B94C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+                questions: [
+                    { q: 'كم عدد أركان الإسلام التي بُني عليها؟', options: ['أربعة أركان', 'خمسة أركان', 'ستة أركان', 'سبعة أركان'], answer: 1, insight: 'الشهادتان، إقام الصلاة، إيتاء الزكاة، صوم رمضان، وحج البيت.' },
+                    { q: 'ما هي الصلاة الوسطى التي أمر الله بالمحافظة عليها؟', options: ['صلاة الفجر', 'صلاة الظهر', 'صلاة العصر', 'صلاة العشاء'], answer: 2, insight: 'ثبت في الصحيح أن الصلاة الوسطى هي صلاة العصر.' },
+                    { q: 'كم عدد أشواط الطواف حول الكعبة المشرفة؟', options: ['5 أشواط', '7 أشواط', '9 أشواط', '3 أشواط'], answer: 1, insight: 'يبدأ الطواف من الحجر الأسود وينتهي به سبعة أشواط.' },
+                    { q: 'كم تبلغ نسبة زكاة المال إذا بلغ النصاب وحال عليه الحول؟', options: ['1%', '2.5%', '5%', '10%'], answer: 1, insight: 'مقدار الزكاة الواجب في النقود وعروض التجارة هو ربع العُشر (2.5%).' },
+                    { q: 'ما هي الصلاة التي تُشرع عند انقطاع المطر وطلب الغيث؟', options: ['صلاة الكسوف', 'صلاة الاستسقاء', 'صلاة الاستخارة', 'صلاة الضحى'], answer: 1, insight: 'سنة مؤكدة يخرج فيها المسلمون متضرعين إلى الله لإنزال المطر.' },
+                    { q: 'في أي شهر هجري تُؤدى فريضة الحج؟', options: ['شهر رمضان', 'شهر شوال', 'شهر ذي القعدة', 'شهر ذي الحجة'], answer: 3, insight: 'تبدأ أعمال الحج في اليوم الثامن من ذي الحجة وتُختم بأيام التشريق.' },
+                    { q: 'كم عدد ركعات صلاة الفجر المفروضة؟', options: ['ركعتان', 'ثلاث ركعات', 'أربع ركعات', 'ركعة واحدة'], answer: 0, insight: 'صلاة الفجر ركعتان جهريتان ولها فضل عظيم في القرآن والسنة.' },
+                    { q: 'ما هو الركن الأول والأعظم من أركان الإسلام؟', options: ['شهادة أن لا إله إلا الله وأن محمداً رسول الله', 'إقام الصلاة', 'صوم رمضان', 'إيتاء الزكاة'], answer: 0, insight: 'الشهادتان هما مفتاح الإسلام وأساس قبول جميع الأعمال الصالحة.' }
+                ]
+            }
+        ];
+
+        const dailyWisdoms = [
+            '«مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا، سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ»',
+            '«وَقُل رَّبِّ زِدْنِي عِلْمًا» — العلم نورٌ يضيء البصيرة ويرفع الدرجات.',
+            '«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ» — اجعل لك ورداً يومياً من التدبر والمعرفة.',
+            '«إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى مُعَلِّمِي النَّاسِ الْخَيْرَ» — كل معلومة نافعة هي زادٌ يبقى أثره.'
+        ];
+
+        // ================= 2. إدارة الحالة والتخزين المحلي =================
+        let state = {
+            tab: 'home', // 'home' | 'levels' | 'quiz' | 'result' | 'achievements'
+            theme: localStorage.getItem('zad2_theme') || 'dark',
+            soundOn: localStorage.getItem('zad2_sound') !== 'off',
+            selectedCategoryId: 'prophets',
+            selectedLevel: 1,
+            qIndex: 0,
+            quizScore: 0,
+            questionOrder: [],
+            previousQuestionOrders: {},
+            answered: false,
+            completedLevels: JSON.parse(localStorage.getItem('zad2_completed') || '{}'),
+            correctAnswers: parseInt(localStorage.getItem('zad2_correct') || '0', 10)
+        };
+
+        function getCompletedScore(categoryId, level) {
+            const score = state.completedLevels[`${categoryId}_${level}`];
+            if (typeof score === 'number') return score;
+            return score === true ? 100 : 0;
+        }
+
+        function canAccessLevel(categoryId, level) {
+            return level === 1 || getCompletedScore(categoryId, level - 1) >= 70;
+        }
+
+        function getCurrentQuestion() {
+            const cat = categoriesData.find(category => category.id === state.selectedCategoryId);
+            const questionId = state.questionOrder[state.qIndex];
+            return cat?.questions.find(question => question.id === questionId) || null;
+        }
+
+        function shuffleLevelQuestions(levelQuestions, previousOrder) {
+            const shuffled = [...levelQuestions];
+            for (let index = shuffled.length - 1; index > 0; index--) {
+                const swapIndex = Math.floor(Math.random() * (index + 1));
+                [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+            }
+            if (shuffled.length > 1 && shuffled.every((question, index) => question.id === previousOrder[index])) {
+                shuffled.push(shuffled.shift());
+            }
+            return shuffled;
+        }
+
+        // ================= 3. محرك الصوت الناعم (Web Audio API المدمج) =================
+        let audioCtx = null;
+        function playTone(type) {
+            if (!state.soundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'tap') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(620, now);
+                    osc.frequency.exponentialRampToValueAtTime(840, now + 0.06);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(310, now);
+                    osc.frequency.linearRampToValueAtTime(240, now + 0.22);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                }
+            } catch (e) {}
+        }
+
+        // ================= 4. التحكم بالسمة والصوت والنوافذ =================
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', state.theme);
+            const moon = document.getElementById('themeIconMoon');
+            const sun = document.getElementById('themeIconSun');
+            if (state.theme === 'dark') {
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            } else {
+                moon.classList.remove('hidden');
+                sun.classList.add('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            playTone('tap');
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('zad2_theme', state.theme);
+            applyTheme();
+            showToast(state.theme === 'dark' ? 'تم تفعيل الوضع الليلي الملكي' : 'تم تفعيل الوضع النهاري العاجي');
+        }
+
+        function toggleAudio() {
+            state.soundOn = !state.soundOn;
+            localStorage.setItem('zad2_sound', state.soundOn ? 'on' : 'off');
+            document.getElementById('audioOnIcon').classList.toggle('hidden', !state.soundOn);
+            document.getElementById('audioOffIcon').classList.toggle('hidden', state.soundOn);
+            if (state.soundOn) playTone('tap');
+            showToast(state.soundOn ? 'تم تشغيل المؤثرات الصوتية' : 'تم كتم الصوت');
+        }
+
+        function switchAboutTab(mode) {
+            playTone('tap');
+            const fullBtn = document.getElementById('aboutTabFull');
+            const shortBtn = document.getElementById('aboutTabShort');
+            const fullContent = document.getElementById('aboutContentFull');
+            const shortContent = document.getElementById('aboutContentShort');
+
+            if (mode === 'full') {
+                fullBtn.classList.add('btn-gold-royal');
+                fullBtn.style.color = '#071914';
+                shortBtn.classList.remove('btn-gold-royal');
+                shortBtn.style.color = 'var(--text-secondary)';
+                fullContent.classList.remove('hidden');
+                shortContent.classList.add('hidden');
+            } else {
+                shortBtn.classList.add('btn-gold-royal');
+                shortBtn.style.color = '#071914';
+                fullBtn.classList.remove('btn-gold-royal');
+                fullBtn.style.color = 'var(--text-secondary)';
+                shortContent.classList.remove('hidden');
+                fullContent.classList.add('hidden');
+            }
+        }
+
+        function openWisdomModal() {
+            playTone('tap');
+            switchAboutTab('full');
+            const modal = document.getElementById('wisdomModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWisdomModal() {
+            playTone('tap');
+            const modal = document.getElementById('wisdomModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyDeveloperEmail() {
+            playTone('tap');
+            const email = 'sadkouni1@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(tempInput);
+
+            const labelEl = document.getElementById('copyEmailLabel');
+            if (labelEl) {
+                labelEl.textContent = 'تم النسخ ✓';
+                labelEl.style.color = '#2DD49F';
+                setTimeout(() => {
+                    labelEl.textContent = 'نسخ';
+                    labelEl.style.color = '';
+                }, 2000);
+            }
+            showToast('تم نسخ البريد الإلكتروني ✓');
+        }
+
+        let toastTimer;
+        function showToast(text) {
+            const el = document.getElementById('toastBanner');
+            document.getElementById('toastText').textContent = text;
+            el.classList.remove('opacity-0', '-translate-y-4');
+            el.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('opacity-0', '-translate-y-4');
+                el.classList.remove('opacity-100', 'translate-y-0');
+            }, 2400);
+        }
+
+        // ================= 5. التنقل ومنطق المسابقة =================
+        function updateDockState() {
+            const dock = document.getElementById('bottomDock');
+            // إخفاء الشريط السفلي أثناء الاختبار للتركيز الكامل
+            if (state.tab === 'quiz') {
+                dock.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            } else {
+                dock.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }
+
+            const activeKey = (state.tab === 'levels' || state.tab === 'result') ? 'home' : state.tab;
+            document.querySelectorAll('.nav-pill-btn').forEach(btn => {
+                const isTarget = btn.getAttribute('data-nav') === activeKey;
+                if (isTarget) {
+                    btn.classList.add('btn-gold-royal', 'shadow-md');
+                    btn.style.color = '#071914';
+                } else {
+                    btn.classList.remove('btn-gold-royal', 'shadow-md');
+                    btn.style.color = 'var(--text-secondary)';
+                }
+            });
+        }
+
+        function switchTab(tabName, catId = null) {
+            playTone('tap');
+            state.tab = tabName;
+            if (catId) state.selectedCategoryId = catId;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            render();
+        }
+
+        function startDailyChallenge() {
+            playTone('tap');
+            const randomCat = categoriesData[Math.floor(Math.random() * categoriesData.length)];
+            launchQuiz(randomCat.id, 1);
+        }
+
+        function launchQuiz(catId, level) {
+            playTone('tap');
+            const category = categoriesData.find(item => item.id === catId);
+            if (!category || !canAccessLevel(catId, level)) {
+                showToast('أكمل المستوى السابق بنسبة ٧٠٪ على الأقل لفتح هذا المستوى');
+                return;
+            }
+            const levelQuestions = category.questions.filter(question => question.level === level);
+            if (levelQuestions.length !== category.questionsPerLevel) {
+                showToast('تعذر تحميل أسئلة هذا المستوى');
+                return;
+            }
+            const orderKey = `${catId}_${level}`;
+            const previousOrder = state.previousQuestionOrders[orderKey] || levelQuestions.map(question => question.id);
+            const shuffledQuestions = shuffleLevelQuestions(levelQuestions, previousOrder);
+            state.questionOrder = shuffledQuestions.map(question => question.id);
+            state.previousQuestionOrders[orderKey] = [...state.questionOrder];
+            state.selectedCategoryId = catId;
+            state.selectedLevel = level;
+            state.qIndex = 0;
+            state.quizScore = 0;
+            state.answered = false;
+            state.tab = 'quiz';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            render();
+        }
+
+        function handleAnswer(idx) {
+            if (state.answered) return;
+            const questionObj = getCurrentQuestion();
+            if (!questionObj) return;
+            state.answered = true;
+
+            const isCorrect = idx === questionObj.answer;
+
+            if (isCorrect) {
+                playTone('correct');
+                state.quizScore++;
+                state.correctAnswers++;
+                localStorage.setItem('zad2_correct', state.correctAnswers.toString());
+            } else {
+                playTone('wrong');
+            }
+
+            const optionButtons = document.querySelectorAll('.quiz-opt-btn');
+            optionButtons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === questionObj.answer) {
+                    btn.style.background = 'linear-gradient(135deg, #16805F 0%, #0B4F3A 100%)';
+                    btn.style.borderColor = '#2DD49F';
+                    btn.style.color = '#FFFFFF';
+                    btn.querySelector('.opt-status').innerHTML = `<span class="w-6 h-6 rounded-full bg-emerald-400/25 text-emerald-300 flex items-center justify-center text-xs font-black">✓</span>`;
+                } else if (i === idx && !isCorrect) {
+                    btn.style.background = 'rgba(225, 29, 72, 0.18)';
+                    btn.style.borderColor = '#FB7185';
+                    btn.classList.add('animate-shake');
+                    btn.querySelector('.opt-status').innerHTML = `<span class="w-6 h-6 rounded-full bg-rose-500/25 text-rose-400 flex items-center justify-center text-xs font-black">✕</span>`;
+                } else {
+                    btn.style.opacity = '0.45';
+                }
+            });
+
+            const insightCard = document.getElementById('insightReveal');
+            insightCard.classList.remove('hidden');
+            insightCard.classList.add('page-enter');
+        }
+
+        function goNextQuestion() {
+            playTone('tap');
+            const cat = categoriesData.find(c => c.id === state.selectedCategoryId);
+            if (!cat) return;
+            if (state.qIndex + 1 < state.questionOrder.length) {
+                state.qIndex++;
+                state.answered = false;
+                render();
+            } else {
+                const score = Math.round((state.quizScore / cat.questionsPerLevel) * 100);
+                if (score >= 70) {
+                    const key = `${cat.id}_${state.selectedLevel}`;
+                    state.completedLevels[key] = Math.max(getCompletedScore(cat.id, state.selectedLevel), score);
+                    localStorage.setItem('zad2_completed', JSON.stringify(state.completedLevels));
+                }
+                playTone('correct');
+                state.tab = 'result';
+                render();
+            }
+        }
+
+        // ================= 6. بناء الواجهات (Views) =================
+        function render() {
+            updateDockState();
+            const viewport = document.getElementById('mainViewport');
+
+            if (state.tab === 'home') viewport.innerHTML = renderHome();
+            else if (state.tab === 'levels') viewport.innerHTML = renderLevels();
+            else if (state.tab === 'quiz') viewport.innerHTML = renderQuiz();
+            else if (state.tab === 'result') viewport.innerHTML = renderResult();
+            else if (state.tab === 'achievements') viewport.innerHTML = renderAchievements();
+        }
+
+        // --- الواجهة الرئيسية (Hero + Bento Stats + 4 Interactive Category Tiles) ---
+        function renderHome() {
+            const totalLevelsDone = Object.keys(state.completedLevels).length;
+
+            return `
+            <div class="page-enter space-y-6">
+                
+                <!-- 1. البطاقة الرئيسية الفاخرة (Hero Sanctuary Card) -->
+                <section class="relative rounded-[30px] overflow-hidden p-6 sm:p-7 border shadow-2xl"
+                         style="background: linear-gradient(145deg, #0E4D3B 0%, #072A20 55%, #041913 100%); border-color: rgba(229, 185, 76, 0.32);">
+                    
+                    <!-- زخرفة قوس أندلسي/مسجدي هندسي في الخلفية -->
+                    <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 320" fill="none">
+                        <path d="M200 20 C290 20 350 95 350 190 L350 320 L50 320 L50 190 C50 95 110 20 200 20 Z" stroke="#E5B94C" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <path d="M200 45 C275 45 325 110 325 195 L325 320 L75 320 L75 195 C75 110 125 45 200 45 Z" stroke="#2DD49F" stroke-width="1"/>
+                        <circle cx="70" cy="65" r="2" fill="#E5B94C" class="star-twinkle"/>
+                        <circle cx="330" cy="55" r="2.5" fill="#E5B94C" class="star-twinkle" style="animation-delay: 1s;"/>
+                        <circle cx="300" cy="120" r="1.5" fill="#2DD49F" class="star-twinkle" style="animation-delay: 2s;"/>
+                    </svg>
+
+                    <!-- توهج ذهبي ناعم -->
+                    <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-amber-400/20 blur-3xl pointer-events-none"></div>
+
+                    <div class="relative z-10 flex flex-col items-start text-right">
+                        <!-- كبسولة زجاجية علوية -->
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amber-300/25 text-xs font-bold text-[#F5D67B] mb-4">
+                            <span>✨</span>
+                            <span>رحلة من نور المعرفة</span>
+                        </div>
+
+                        <!-- العنوان الرئيسي والفرعي -->
+                        <h2 class="font-display text-3xl sm:text-4xl font-black text-white tracking-tight mb-1.5">
+                            زاد المعرفة
+                        </h2>
+                        <p class="text-base sm:text-lg font-bold text-[#E5B94C] mb-2.5">
+                            اكتشف ما تعرفه، وتعلّم المزيد
+                        </p>
+                        <p class="text-xs sm:text-sm text-emerald-100/80 leading-relaxed mb-5">
+                            أسئلة مختارة في القرآن والسيرة والعبادات وقصص الأنبياء.
+                        </p>
+
+                        <!-- كبسولات المعلومات -->
+                        <div class="flex flex-wrap items-center gap-2 mb-6">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/25 border border-white/10 text-xs font-bold text-white">
+                                <svg class="w-3.5 h-3.5 text-[#E5B94C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>٤ أبواب</span>
+                            </div>
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/25 border border-white/10 text-xs font-bold text-white">
+                                <svg class="w-3.5 h-3.5 text-[#E5B94C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                <span>8 مستويات لكل باب</span>
+                            </div>
+                        </div>
+
+                        <!-- زر البدء العصري المضيء -->
+                        <button onclick="startDailyChallenge()" class="btn-luxe btn-gold-royal w-full py-3.5 px-5 rounded-2xl font-display font-black text-sm flex items-center justify-center gap-2.5">
+                            <span>ابدأ رحلتك المعرفية الآن</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 2. شريط الإحصائيات الثلاثي (Bento Glass Stats Trio) -->
+                <section class="glass-card rounded-[26px] p-4">
+                    <div class="grid grid-cols-3 gap-2">
+                        <!-- مستوى مكتمل -->
+                        <div class="rounded-2xl p-2.5 text-center flex flex-col items-center justify-center" style="background: var(--bg-pill);">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/25 text-[#2DD49F] flex items-center justify-center mb-1.5">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                            <span class="font-display text-xl font-black tabular-nums leading-none" style="color: var(--text-primary);">${totalLevelsDone}</span>
+                            <span class="text-[11px] font-semibold mt-1" style="color: var(--text-secondary);">مستوى مكتمل</span>
+                        </div>
+
+                        <!-- إجابة صحيحة -->
+                        <div class="rounded-2xl p-2.5 text-center flex flex-col items-center justify-center" style="background: var(--bg-pill);">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/25 text-[#E5B94C] flex items-center justify-center mb-1.5">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                            </div>
+                            <span class="font-display text-xl font-black tabular-nums leading-none" style="color: var(--text-primary);">${state.correctAnswers}</span>
+                            <span class="text-[11px] font-semibold mt-1" style="color: var(--text-secondary);">إجابة صحيحة</span>
+                        </div>
+
+                        <!-- أبواب معرفية -->
+                        <div class="rounded-2xl p-2.5 text-center flex flex-col items-center justify-center" style="background: var(--bg-pill);">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/25 text-[#2DD49F] flex items-center justify-center mb-1.5">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                            </div>
+                            <span class="font-display text-xl font-black tabular-nums leading-none" style="color: var(--text-primary);">4</span>
+                            <span class="text-[11px] font-semibold mt-1" style="color: var(--text-secondary);">أبواب معرفية</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. قسم الأبواب المعرفية الأربعة -->
+                <section class="space-y-3.5">
+                    <div class="flex items-end justify-between px-1">
+                        <div>
+                            <span class="text-xs font-extrabold block mb-0.5" style="color: var(--accent-gold);">ابدأ رحلتك الآن</span>
+                            <h3 class="font-display text-2xl font-black" style="color: var(--text-primary);">اختر بابًا للبدء</h3>
+                            <p class="text-xs font-medium mt-0.5" style="color: var(--text-secondary);">ما المجال الذي تودّ اكتشافه اليوم؟</p>
+                        </div>
+                        <span class="glass-pill px-3 py-1.5 rounded-full text-xs font-extrabold" style="color: var(--accent-emerald);">
+                            4 أبواب
+                        </span>
+                    </div>
+
+                    <!-- بطاقات الأبواب -->
+                    <div class="space-y-3">
+                        ${categoriesData.map(cat => {
+                            const doneCount = Object.keys(state.completedLevels).filter(k => k.startsWith(cat.id + '_')).length;
+                            const pct = Math.round((doneCount / cat.levelsCount) * 100);
+
+                            return `
+                            <button onclick="switchTab('levels', '${cat.id}')" class="category-tile glass-card group w-full rounded-[24px] p-4 flex items-center justify-between gap-3.5 text-right focus:outline-none">
+                                <div class="flex items-center gap-3.5">
+                                    <!-- أيقونة الباب المتوهجة -->
+                                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${cat.badgeBg} border border-white/10 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                                        ${cat.iconSvg}
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="font-display text-base sm:text-lg font-extrabold group-hover:text-[#E5B94C] transition-colors" style="color: var(--text-primary);">
+                                            ${cat.title}
+                                        </h4>
+                                        <p class="text-xs font-medium mt-0.5" style="color: var(--text-secondary);">
+                                            ${cat.subtitle}
+                                        </p>
+                                        <div class="flex items-center gap-2.5 mt-2">
+                                            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold" style="color: var(--accent-emerald);">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                                8 أسئلة في كل مستوى
+                                            </span>
+                                            ${doneCount > 0 ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-[#2DD49F]">${pct}%</span>` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- زر السهم العصري -->
+                                <div class="w-10 h-10 rounded-full glass-pill flex items-center justify-center shrink-0 group-hover:bg-[#E5B94C] group-hover:text-[#071914] transition-all duration-300 group-hover:-translate-x-1" style="color: var(--text-primary);">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                                </div>
+                            </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </section>
+
+            </div>
+            `;
+        }
+
+        // --- واجهة اختيار المستويات (1 إلى 8) ---
+        function renderLevels() {
+            const cat = categoriesData.find(c => c.id === state.selectedCategoryId) || categoriesData[0];
+            const doneCount = Object.keys(state.completedLevels).filter(k => k.startsWith(cat.id + '_')).length;
+
+            let gridHtml = '';
+            for (let lvl = 1; lvl <= cat.levelsCount; lvl++) {
+                const isDone = getCompletedScore(cat.id, lvl) >= 70;
+                const isUnlocked = canAccessLevel(cat.id, lvl);
+                const isNext = !isDone && isUnlocked;
+
+                gridHtml += `
+                <button ${isUnlocked ? '' : 'disabled'} onclick="launchQuiz('${cat.id}', ${lvl})" class="btn-luxe rounded-[22px] p-4 border text-right flex flex-col justify-between min-h-[115px] disabled:cursor-not-allowed ${isUnlocked ? '' : 'opacity-55'} ${
+                    isDone 
+                    ? 'btn-emerald-royal' 
+                    : isNext 
+                        ? 'glass-card ring-2 ring-amber-400/50' 
+                        : 'glass-card opacity-90 hover:opacity-100'
+                }">
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <span class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-black text-sm ${
+                            isDone ? 'bg-white/15 text-amber-300' : 'bg-amber-400/15 text-[#E5B94C]'
+                        }">
+                            ${lvl}
+                        </span>
+                        ${isDone 
+                            ? `<span class="text-amber-300 text-sm">★</span>` 
+                            : isNext 
+                                ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400/20 text-[#E5B94C]">ابدأ</span>`
+                                : `<span class="text-xs opacity-50">•</span>`
+                        }
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-sm" style="color: ${isDone ? '#FFFFFF' : 'var(--text-primary)'};">المستوى ${lvl}</div>
+                        <div class="text-[11px] font-medium mt-0.5" style="color: ${isDone ? 'rgba(255,255,255,0.75)' : 'var(--text-secondary)'};">
+                            ${isDone ? 'مكتمل بنجاح' : '8 أسئلة'}
+                        </div>
+                    </div>
+                </button>
+                `;
+            }
+
+            return `
+            <div class="page-enter space-y-5">
+                <div class="flex items-center justify-between">
+                    <button onclick="switchTab('home')" class="btn-luxe glass-pill px-4 py-2.5 rounded-full flex items-center gap-2 text-xs font-extrabold" style="color: var(--text-primary);">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg>
+                        <span>العودة للرئيسية</span>
+                    </button>
+                    <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold" style="color: var(--accent-gold);">
+                        الإنجاز: ${doneCount} / ${cat.levelsCount}
+                    </span>
+                </div>
+
+                <!-- بطاقة رأس الباب -->
+                <div class="glass-card rounded-[28px] p-5 flex items-center gap-4" style="border-color: var(--border-strong);">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${cat.badgeBg} border border-white/15 flex items-center justify-center shrink-0">
+                        ${cat.iconSvg}
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold" style="color: var(--accent-gold);">مسار المعرفة</span>
+                        <h2 class="font-display text-2xl font-black mt-0.5" style="color: var(--text-primary);">${cat.title}</h2>
+                        <p class="text-xs mt-1" style="color: var(--text-secondary);">${cat.subtitle} • اختر المستوى المناسب</p>
+                    </div>
+                </div>
+
+                <!-- شبكة المستويات -->
+                <div class="grid grid-cols-2 gap-3">
+                    ${gridHtml}
+                </div>
+            </div>
+            `;
+        }
+
+        // --- واجهة الاختبار التفاعلي ---
+        function renderQuiz() {
+            const cat = categoriesData.find(c => c.id === state.selectedCategoryId) || categoriesData[0];
+            const totalQ = cat.questionsPerLevel;
+            const qObj = getCurrentQuestion();
+            if (!qObj) return '<div class="glass-card rounded-2xl p-6 text-center">تعذر تحميل السؤال، حاول بدء المستوى مجددًا.</div>';
+            const letters = ['أ', 'ب', 'ج', 'د'];
+
+            // شريط التقدم المقسم إلى 8 خطوات
+            let segments = '';
+            for (let i = 0; i < totalQ; i++) {
+                const active = i <= state.qIndex;
+                segments += `<div class="h-1.5 flex-1 rounded-full transition-all duration-300 ${active ? 'bg-gradient-to-l from-[#E5B94C] to-[#2DD49F]' : 'bg-white/10'}"></div>`;
+            }
+
+            return `
+            <div class="page-enter space-y-5">
+                <!-- شريط التحكم العلوي -->
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="switchTab('levels', '${cat.id}')" class="btn-luxe glass-pill px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5" style="color: var(--text-secondary);">
+                        <span>✕</span>
+                        <span>خروج</span>
+                    </button>
+
+                    <div class="text-center">
+                        <span class="font-display text-xs font-black block" style="color: var(--text-primary);">${cat.title}</span>
+                        <span class="text-[11px] font-bold" style="color: var(--accent-gold);">المستوى ${state.selectedLevel}</span>
+                    </div>
+
+                    <div class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-black tabular-nums" style="color: var(--accent-emerald);">
+                        ${state.qIndex + 1} / ${totalQ}
+                    </div>
+                </div>
+
+                <!-- مؤشر التقدم المقسم -->
+                <div class="flex items-center gap-1.5 px-1">
+                    ${segments}
+                </div>
+
+                <!-- بطاقة السؤال -->
+                <div class="glass-card rounded-[28px] p-6 relative overflow-hidden" style="border-color: var(--border-strong);">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 text-[#E5B94C] text-[11px] font-extrabold mb-3.5">
+                        <span>السؤال ${state.qIndex + 1}</span>
+                    </div>
+                    <h3 class="font-display text-lg sm:text-xl font-black leading-relaxed" style="color: var(--text-primary);">
+                        ${qObj.q}
+                    </h3>
+                    <p class="mt-3 border-r-2 border-amber-400/50 pr-3 text-[11px] leading-6" style="color: var(--text-secondary);">
+                        المرجع: ${qObj.reference}
+                    </p>
+                </div>
+
+                <!-- أزرار الخيارات العصرية -->
+                <div class="space-y-2.5">
+                    ${qObj.options.map((opt, idx) => `
+                    <button onclick="handleAnswer(${idx})" class="quiz-opt-btn btn-luxe glass-card w-full rounded-2xl p-4 text-right flex items-center justify-between gap-3 hover:border-amber-400/50 focus:outline-none">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-white/10 border border-white/10 font-display font-black text-sm flex items-center justify-center shrink-0" style="color: var(--accent-gold);">
+                                ${letters[idx]}
+                            </span>
+                            <span class="font-bold text-sm sm:text-base" style="color: var(--text-primary);">${opt}</span>
+                        </div>
+                        <span class="opt-status shrink-0"></span>
+                    </button>
+                    `).join('')}
+                </div>
+
+                <!-- بطاقة الفائدة وزر المتابعة -->
+                <div id="insightReveal" class="hidden space-y-4 pt-1">
+                    <div class="rounded-2xl p-4 border border-amber-400/30 bg-amber-500/10 flex items-start gap-3">
+                        <span class="text-xl shrink-0">💡</span>
+                        <div>
+                            <div class="text-xs font-extrabold text-[#E5B94C] mb-0.5">إضاءة معرفية</div>
+                            <p class="text-xs sm:text-sm leading-relaxed font-medium" style="color: var(--text-primary);">
+                                ${qObj.insight}
+                            </p>
+                        </div>
+                    </div>
+
+                    <button onclick="goNextQuestion()" class="btn-luxe btn-gold-royal w-full py-4 rounded-2xl font-display font-black text-sm flex items-center justify-center gap-2">
+                        <span>${state.qIndex + 1 < totalQ ? 'السؤال التالي' : 'عرض نتيجة المستوى'}</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            `;
+        }
+
+        // --- واجهة نتيجة المستوى ---
+        function renderResult() {
+            const cat = categoriesData.find(c => c.id === state.selectedCategoryId) || categoriesData[0];
+            const totalQ = cat.questionsPerLevel;
+            const score = Math.round((state.quizScore / totalQ) * 100);
+            const passed = score >= 70;
+            const hasNext = state.selectedLevel < cat.levelsCount;
+
+            return `
+            <div class="page-enter">
+                <div class="glass-card rounded-[32px] p-7 text-center space-y-6" style="border-color: var(--border-strong);">
+                    <div class="w-20 h-20 mx-auto rounded-3xl ${passed ? 'btn-gold-royal' : 'glass-pill'} flex items-center justify-center text-3xl shadow-xl">
+                        ${passed ? '🏆' : '🌟'}
+                    </div>
+
+                    <div>
+                        <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-xs font-extrabold mb-2" style="color: var(--accent-gold);">
+                            ${cat.title} • المستوى ${state.selectedLevel}
+                        </span>
+                        <h2 class="font-display text-2xl font-black" style="color: var(--text-primary);">
+                            ${passed ? 'أحسنت! بارك الله في علمك' : 'محاولة طيبة! واصل التعلم'}
+                        </h2>
+                        <p class="text-xs sm:text-sm mt-1.5" style="color: var(--text-secondary);">
+                            ${passed ? 'أتممت هذا المستوى بنجاح وأضفت زاداً جديداً لمعرفتك.' : `تحتاج إلى ${Math.ceil(totalQ * 0.7)} إجابات صحيحة على الأقل لاجتياز المستوى.`}
+                        </p>
+                    </div>
+
+                    <div class="rounded-2xl p-4 glass-pill flex items-center justify-around">
+                        <div>
+                            <div class="font-display text-2xl font-black tabular-nums" style="color: var(--accent-emerald);">${state.quizScore} / ${totalQ}</div>
+                            <div class="text-[11px] font-bold mt-0.5" style="color: var(--text-secondary);">إجابات صحيحة</div>
+                        </div>
+                        <div class="h-9 w-px" style="background: var(--border-subtle);"></div>
+                        <div>
+                            <div class="font-display text-2xl font-black tabular-nums" style="color: var(--accent-gold);">${Math.round((state.quizScore / totalQ) * 100)}%</div>
+                            <div class="text-[11px] font-bold mt-0.5" style="color: var(--text-secondary);">نسبة الإتقان</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-1">
+                        ${passed && hasNext ? `
+                        <button onclick="launchQuiz('${cat.id}', ${state.selectedLevel + 1})" class="btn-luxe btn-gold-royal w-full py-4 rounded-2xl font-display font-black text-sm flex items-center justify-center gap-2">
+                            <span>المستوى التالي (${state.selectedLevel + 1})</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
+                        ` : `
+                        <button onclick="launchQuiz('${cat.id}', ${state.selectedLevel})" class="btn-luxe btn-gold-royal w-full py-4 rounded-2xl font-display font-black text-sm flex items-center justify-center gap-2">
+                            <span>إعادة المستوى</span>
+                        </button>
+                        `}
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="switchTab('levels', '${cat.id}')" class="btn-luxe glass-pill py-3.5 rounded-2xl text-xs font-extrabold" style="color: var(--text-primary);">
+                                قائمة المستويات
+                            </button>
+                            <button onclick="switchTab('home')" class="btn-luxe glass-pill py-3.5 rounded-2xl text-xs font-extrabold" style="color: var(--text-primary);">
+                                الرئيسية
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // --- واجهة الإنجازات والتقدم ---
+        function renderAchievements() {
+            const totalLevelsDone = Object.keys(state.completedLevels).length;
+            const totalAllLevels = 32; // 4 أبواب × 8 مستويات
+            const overallPct = Math.round((totalLevelsDone / totalAllLevels) * 100);
+
+            return `
+            <div class="page-enter space-y-5">
+                <div class="glass-card rounded-[28px] p-6 text-center space-y-4" style="border-color: var(--border-strong);">
+                    <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-xs font-extrabold" style="color: var(--accent-gold);">
+                        سجلّك المعرفي
+                    </span>
+                    <h2 class="font-display text-2xl font-black" style="color: var(--text-primary);">إنجازاتك في زاد المعرفة</h2>
+                    
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="glass-pill rounded-2xl p-4">
+                            <div class="font-display text-3xl font-black tabular-nums" style="color: var(--accent-emerald);">${totalLevelsDone}</div>
+                            <div class="text-xs font-semibold mt-1" style="color: var(--text-secondary);">مستوى مكتمل من ${totalAllLevels}</div>
+                        </div>
+                        <div class="glass-pill rounded-2xl p-4">
+                            <div class="font-display text-3xl font-black tabular-nums" style="color: var(--accent-gold);">${state.correctAnswers}</div>
+                            <div class="text-xs font-semibold mt-1" style="color: var(--text-secondary);">إجابة صحيحة</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <div class="flex justify-between text-xs font-bold mb-1.5" style="color: var(--text-secondary);">
+                            <span>التقدم العام في المسابقة</span>
+                            <span style="color: var(--accent-gold);">${overallPct}%</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                            <div class="h-full bg-gradient-to-l from-[#E5B94C] to-[#2DD49F] rounded-full transition-all duration-500" style="width: ${overallPct}%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تفاصيل التقدم لكل باب -->
+                <div class="space-y-3">
+                    ${categoriesData.map(cat => {
+                        const done = Object.keys(state.completedLevels).filter(k => k.startsWith(cat.id + '_')).length;
+                        const pct = Math.round((done / cat.levelsCount) * 100);
+                        return `
+                        <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${cat.badgeBg} flex items-center justify-center shrink-0">
+                                    ${cat.iconSvg}
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold text-sm" style="color: var(--text-primary);">${cat.title}</div>
+                                    <div class="text-[11px]" style="color: var(--text-secondary);">${done} من ${cat.levelsCount} مستويات</div>
+                                </div>
+                            </div>
+                            <span class="font-display font-black text-sm tabular-nums" style="color: var(--accent-gold);">${pct}%</span>
+                        </div>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        // تهيئة التطبيق عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            applyTheme();
+            render();
+        });
+    </script>
+</body>
+</html>

@@ -7,7 +7,7 @@ import "./styles.css";
 import React from "react";
 import { createRoot } from "react-dom/client";
 
-import QuizApp from "./components/quiz-app";
+import QuizAppFrame from "./components/quiz-app-frame";
 
 const rootElement = document.getElementById("root");
 
@@ -17,6 +17,6 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <React.StrictMode>
-    <QuizApp />
+    <QuizAppFrame />
   </React.StrictMode>,
 );

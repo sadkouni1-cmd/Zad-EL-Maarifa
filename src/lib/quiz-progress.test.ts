@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { categories, getLevelQuestions, questions, questionsPerLevel, shuffleQuestions, totalLevels } from "@/data/questions";
+import { categories, getLevelQuestions, questions, questionsPerLevel, shuffleQuestions, sourceReferences, totalLevels } from "@/data/questions";
 import { canAccessLevel, calculateScore, getStarRating, LEVEL_UNLOCK_THRESHOLD } from "@/lib/quiz-progress";
 
 describe("Islamic quiz level progression", () => {
@@ -15,6 +15,14 @@ describe("Islamic quiz level progression", () => {
         expect(getLevelQuestions(category.id, level)).toHaveLength(questionsPerLevel);
       }
     }
+  });
+
+  it("includes a Sunni source reference on every question", () => {
+    expect(sourceReferences.prophets).toBe("القرآن الكريم — سور الأنبياء والقصص");
+    expect(sourceReferences.quran).toBe("القرآن الكريم — المصحف الشريف");
+    expect(sourceReferences.seerah).toBe("صحيح البخاري، كتاب المغازي؛ سيرة ابن هشام");
+    expect(sourceReferences.fiqh).toBe("القرآن الكريم؛ صحيح البخاري وصحيح مسلم");
+    expect(questions.every((question) => question.reference === sourceReferences[question.categoryId])).toBe(true);
   });
 
   it("keeps level one open and unlocks the next level at exactly 70 percent", () => {

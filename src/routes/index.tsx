@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import QuizApp from "@/components/quiz-app";
+import QuizAppFrame from "@/components/quiz-app-frame";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,5 +16,5 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  return <main lang="ar" dir="rtl"><QuizApp /></main>;
+  return <main lang="ar" dir="rtl"><QuizAppFrame /></main>;
 }

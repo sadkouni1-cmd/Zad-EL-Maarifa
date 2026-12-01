@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Share the supplied quiz interface through one screen wrapper in web and Android so both builds use the same question data and behavior.
