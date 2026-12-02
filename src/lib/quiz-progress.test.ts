@@ -4,11 +4,11 @@ import { categories, getLevelQuestions, questions, questionsPerLevel, shuffleQue
 import { canAccessLevel, calculateScore, getStarRating, LEVEL_UNLOCK_THRESHOLD } from "@/lib/quiz-progress";
 
 describe("Islamic quiz level progression", () => {
-  it("provides eight levels with eight questions for every category", () => {
-    expect(totalLevels).toBe(8);
-    expect(questionsPerLevel).toBe(8);
-    expect(questions).toHaveLength(256);
-    expect(new Set(questions.map((question) => question.id)).size).toBe(256);
+  it("provides ten levels with nine questions for every category", () => {
+    expect(totalLevels).toBe(10);
+    expect(questionsPerLevel).toBe(9);
+    expect(questions).toHaveLength(360);
+    expect(new Set(questions.map((question) => question.id)).size).toBe(360);
 
     for (const category of categories) {
       for (let level = 1; level <= totalLevels; level += 1) {
