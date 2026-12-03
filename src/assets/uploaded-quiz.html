@@ -1013,7 +1013,7 @@
                             </div>
                             <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/25 border border-white/10 text-xs font-bold text-white">
                                 <svg class="w-3.5 h-3.5 text-[#E5B94C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                <span>8 مستويات لكل باب</span>
+                                <span>${categoriesData[0]?.levelsCount ?? 0} مستويات لكل باب</span>
                             </div>
                         </div>
 
@@ -1094,7 +1094,7 @@
                                         <div class="flex items-center gap-2.5 mt-2">
                                             <span class="inline-flex items-center gap-1.5 text-[11px] font-bold" style="color: var(--accent-emerald);">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                                                8 أسئلة في كل مستوى
+                                                ${cat.questionsPerLevel} أسئلة في كل مستوى
                                             </span>
                                             ${doneCount > 0 ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-[#2DD49F]">${pct}%</span>` : ''}
                                         </div>
@@ -1150,7 +1150,7 @@
                     <div>
                         <div class="font-display font-extrabold text-sm" style="color: ${isDone ? '#FFFFFF' : 'var(--text-primary)'};">المستوى ${lvl}</div>
                         <div class="text-[11px] font-medium mt-0.5" style="color: ${isDone ? 'rgba(255,255,255,0.75)' : 'var(--text-secondary)'};">
-                            ${isDone ? 'مكتمل بنجاح' : '8 أسئلة'}
+                            ${isDone ? 'مكتمل بنجاح' : cat.questionsPerLevel + ' أسئلة'}
                         </div>
                     </div>
                 </button>
@@ -1345,7 +1345,7 @@
         // --- واجهة الإنجازات والتقدم ---
         function renderAchievements() {
             const totalLevelsDone = Object.keys(state.completedLevels).length;
-            const totalAllLevels = 32; // 4 أبواب × 8 مستويات
+            const totalAllLevels = categoriesData.reduce((total, category) => total + category.levelsCount, 0);
             const overallPct = Math.round((totalLevelsDone / totalAllLevels) * 100);
 
             return `
