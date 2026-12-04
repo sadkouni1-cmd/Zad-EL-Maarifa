@@ -1,9 +1,8 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ * - Keep every @import in this top block, above @theme and the rest of the file. The supplied
+ *   quiz HTML is scanned as a Tailwind source and receives this locally bundled stylesheet in
+ *   its iframe, so the complete experience works offline in a Capacitor WebView.
  */
 @import "tailwindcss" source(none);
 @source "../src";
@@ -35,6 +34,7 @@
 
 @theme inline {
   --font-sans: "Cairo", sans-serif;
+  --font-display: "Cairo", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

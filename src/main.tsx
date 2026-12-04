@@ -4,7 +4,7 @@ import "@fontsource/cairo/600.css";
 import "@fontsource/cairo/700.css";
 import "./styles.css";
 
-import React from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import QuizAppFrame from "./components/quiz-app-frame";
@@ -16,7 +16,7 @@ if (!rootElement) {
 }
 
 createRoot(rootElement).render(
-  <React.StrictMode>
+  <StrictMode>
     <QuizAppFrame />
-  </React.StrictMode>,
+  </StrictMode>,
 );

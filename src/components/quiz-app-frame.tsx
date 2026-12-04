@@ -1,4 +1,5 @@
 import quizHtml from "@/assets/uploaded-quiz.html?raw";
+import appStylesheetUrl from "@/styles.css?url";
 import { categories, questions, questionsPerLevel, sourceReferences, totalLevels, type CategoryId } from "@/data/questions";
 
 const categoryVisuals: Record<CategoryId, { accentColor: string; badgeBg: string; iconSvg: string }> = {
@@ -49,7 +50,12 @@ const appQuestionData = {
 
 const dataAssignment = `window.__ZAD_APP_DATA__ = ${JSON.stringify(appQuestionData).replace(/</g, "\\u003c")};`;
 const injectionMarker = "        // ================= 1. قاعدة بيانات الأسئلة الإسلامية المتكاملة =================";
-const quizDocument = quizHtml.replace(injectionMarker, `        ${dataAssignment}\n${injectionMarker}`);
+const quizDocument = quizHtml
+  .replace(
+    "<head>",
+    `<head>\n    <base href="./">\n    <link rel="stylesheet" href="${appStylesheetUrl}">`,
+  )
+  .replace(injectionMarker, `        ${dataAssignment}\n${injectionMarker}`);
 
 export default function QuizAppFrame() {
   return (

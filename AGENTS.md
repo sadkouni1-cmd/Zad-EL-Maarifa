@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Share the supplied quiz interface through one screen wrapper in web and Android so both builds use the same question data and behavior.
+- Build the web and Capacitor app as one React/Vite SPA from the root `index.html`, with `base: "./"`, local assets, and no server-rendering or Nitro pipeline so the `dist` folder runs offline in WebView.
