@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">مسابقة الثقافة الإسلامية</string>
+    <string name="title_activity_main">مسابقة الثقافة الإسلامية</string>
+    <string name="package_name">com.islamicquiz.app</string>
+    <string name="custom_url_scheme">com.islamicquiz.app</string>
+</resources>
